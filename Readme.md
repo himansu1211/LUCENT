@@ -2,12 +2,8 @@
 
 **Category:** Institutional Management Platform (School & College Management ERP)  
 **Brand Motto:** Clarity Through Intelligence.  
-**Design System:** Graphite (`#263238`) & Teal (`#147D82`)
 
 ## Overview
-Phase 1 delivers a complete, modular, client-side frontend prototype of all **14 LUCENT ERP modules** using HTML5, CSS3, Vanilla JavaScript (ES6+), Chart.js, and Lucide Icons.
-
-### Implemented Modules
 1. **Dashboard** (`js/modules/dashboard.js`) — Live derived KPIs, Chart.js analytics, recent admissions, upcoming exams, activity feed, and quick actions.
 2. **Students** (`js/modules/students.js`) — Registration, searchable/filterable directory, tabbed student profile, academic enrollment history, attendance, marksheets, documents/certificates, and printable ID card.
 3. **Admissions** (`js/modules/admissions.js`) — Application forms, document upload/preview, approval workflow that automatically creates Student records.
