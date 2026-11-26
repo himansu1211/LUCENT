@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="LUCENT — Clarity Through Intelligence.">
+  <meta name="application-name" content="LUCENT">
+  <title>LUCENT — Clarity Through Intelligence.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modules/modules.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#/dashboard" class="brand-lockup" aria-label="LUCENT Dashboard">
+          <div class="brand-text">
+            <span class="brand-name">LUCENT</span>
+            <span class="brand-tagline">Clarity Through Intelligence.</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Primary navigation">
+        <div class="nav-group">
+          <div class="nav-group-label">Overview</div>
+          <a href="#/dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Academics &amp; Students</div>
+          <a href="#/academic-configuration" class="nav-link" data-route="academic-configuration">Academic Configuration</a>
+          <a href="#/academic-years" class="nav-link" data-route="academic-years">Academic Years</a>
+          <a href="#/academic-calendar" class="nav-link" data-route="academic-calendar">Academic Calendar &amp; Holidays</a>
+          <a href="#/admissions" class="nav-link" data-route="admissions">Admissions</a>
+          <a href="#/students" class="nav-link" data-route="students">Students</a>
+          <a href="#/attendance" class="nav-link" data-route="attendance">Attendance</a>
+          <a href="#/examinations" class="nav-link" data-route="examinations">Examinations &amp; Marksheets</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">People &amp; Operations</div>
+          <a href="#/faculty" class="nav-link" data-route="faculty">Faculty</a>
+          <a href="#/staff" class="nav-link" data-route="staff">Staff</a>
+          <a href="#/payroll" class="nav-link" data-route="payroll">Payroll &amp; Salary</a>
+          <a href="#/clubs" class="nav-link" data-route="clubs">Clubs &amp; Societies</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Communication &amp; System</div>
+          <a href="#/mail" class="nav-link" data-route="mail">Mail &amp; Communications</a>
+          <a href="#/reports" class="nav-link" data-route="reports">Reports &amp; Analytics</a>
+          <a href="#/settings" class="nav-link" data-route="settings">Institution Settings</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="public/about.html" class="sidebar-footer-link" target="_blank" rel="noopener">Public &amp; Legal Info</a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-context">
+            <div class="institution-badge" id="topbar-institution-name">Quad AI School of Technology</div>
+            <div class="active-session-pill is-empty" id="topbar-active-session">No Active Academic Year</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search-wrap">
+            <i data-lucide="search" class="topbar-search-icon"></i>
+            <input type="search" id="global-quick-search" class="topbar-search-input" placeholder="Search" aria-label="Search" autocomplete="off">
+            <div class="quick-search-results" id="quick-search-results" role="listbox" hidden></div>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="topbar-demo-btn">Load Sample Data</button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="modal-root" id="modal-root" aria-live="polite"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
