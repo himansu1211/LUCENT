@@ -34,39 +34,59 @@
 
       <nav class="sidebar-nav" id="sidebar-nav" aria-label="Primary navigation">
         <div class="nav-group">
-          <div class="nav-group-label">Overview</div>
-          <a href="#/dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
+          <button type="button" class="nav-group-toggle" aria-expanded="true">
+            <span>Overview</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="nav-group-items">
+            <a href="#/dashboard" class="nav-link" data-route="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          </div>
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">Academics &amp; Students</div>
-          <a href="#/academic-configuration" class="nav-link" data-route="academic-configuration">Academic Configuration</a>
-          <a href="#/academic-years" class="nav-link" data-route="academic-years">Academic Years</a>
-          <a href="#/academic-calendar" class="nav-link" data-route="academic-calendar">Academic Calendar &amp; Holidays</a>
-          <a href="#/admissions" class="nav-link" data-route="admissions">Admissions</a>
-          <a href="#/students" class="nav-link" data-route="students">Students</a>
-          <a href="#/attendance" class="nav-link" data-route="attendance">Attendance</a>
-          <a href="#/examinations" class="nav-link" data-route="examinations">Examinations &amp; Marksheets</a>
+          <button type="button" class="nav-group-toggle" aria-expanded="true">
+            <span>Academics &amp; Students</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="nav-group-items">
+            <a href="#/academic-configuration" class="nav-link" data-route="academic-configuration"><i data-lucide="sliders-horizontal"></i><span>Academic Configuration</span></a>
+            <a href="#/academic-years" class="nav-link" data-route="academic-years"><i data-lucide="calendar-range"></i><span>Academic Years</span></a>
+            <a href="#/academic-calendar" class="nav-link" data-route="academic-calendar"><i data-lucide="calendar-days"></i><span>Academic Calendar &amp; Holidays</span></a>
+            <a href="#/admissions" class="nav-link" data-route="admissions"><i data-lucide="user-plus"></i><span>Admissions</span></a>
+            <a href="#/students" class="nav-link" data-route="students"><i data-lucide="graduation-cap"></i><span>Students</span></a>
+            <a href="#/attendance" class="nav-link" data-route="attendance"><i data-lucide="clipboard-check"></i><span>Attendance</span></a>
+            <a href="#/examinations" class="nav-link" data-route="examinations"><i data-lucide="file-spreadsheet"></i><span>Examinations &amp; Marksheets</span></a>
+          </div>
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">People &amp; Operations</div>
-          <a href="#/faculty" class="nav-link" data-route="faculty">Faculty</a>
-          <a href="#/staff" class="nav-link" data-route="staff">Staff</a>
-          <a href="#/payroll" class="nav-link" data-route="payroll">Payroll &amp; Salary</a>
-          <a href="#/clubs" class="nav-link" data-route="clubs">Clubs &amp; Societies</a>
+          <button type="button" class="nav-group-toggle" aria-expanded="true">
+            <span>People &amp; Operations</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="nav-group-items">
+            <a href="#/faculty" class="nav-link" data-route="faculty"><i data-lucide="book-open-check"></i><span>Faculty</span></a>
+            <a href="#/employees" class="nav-link" data-route="employees"><i data-lucide="users"></i><span>Employees</span></a>
+            <a href="#/payroll" class="nav-link" data-route="payroll"><i data-lucide="wallet"></i><span>Payroll &amp; Salary</span></a>
+            <a href="#/clubs" class="nav-link" data-route="clubs"><i data-lucide="award"></i><span>Clubs &amp; Societies</span></a>
+          </div>
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">Communication &amp; System</div>
-          <a href="#/mail" class="nav-link" data-route="mail">Mail &amp; Communications</a>
-          <a href="#/reports" class="nav-link" data-route="reports">Reports &amp; Analytics</a>
-          <a href="#/settings" class="nav-link" data-route="settings">Institution Settings</a>
+          <button type="button" class="nav-group-toggle" aria-expanded="true">
+            <span>Communication &amp; System</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="nav-group-items">
+            <a href="#/mail" class="nav-link" data-route="mail"><i data-lucide="mail"></i><span>Mail &amp; Communications</span></a>
+            <a href="#/reports" class="nav-link" data-route="reports"><i data-lucide="bar-chart-3"></i><span>Reports &amp; Analytics</span></a>
+            <a href="#/settings" class="nav-link" data-route="settings"><i data-lucide="settings"></i><span>Institution Settings</span></a>
+          </div>
         </div>
       </nav>
 
       <div class="sidebar-footer">
-        <a href="public/about.html" class="sidebar-footer-link" target="_blank" rel="noopener">Public &amp; Legal Info</a>
+        <a href="public/home.html" class="sidebar-footer-link" target="_blank" rel="noopener">Project Info</a>
       </div>
     </aside>
 
@@ -78,7 +98,8 @@
           </button>
           <div class="topbar-context">
             <div class="institution-badge" id="topbar-institution-name">Quad AI School of Technology</div>
-            <div class="active-session-pill is-empty" id="topbar-active-session">No Active Academic Year</div>
+            <div class="active-session-pill is-empty" id="topbar-active-session">Select Academic Year</div>
+            <span class="text-muted" id="topbar-breadcrumb" style="font-size:0.8125rem"></span>
           </div>
         </div>
 
@@ -89,6 +110,27 @@
             <div class="quick-search-results" id="quick-search-results" role="listbox" hidden></div>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" id="topbar-demo-btn">Load Sample Data</button>
+          <button type="button" class="topbar-icon-btn" id="topbar-theme-btn" aria-label="Switch to Dark Mode" title="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="topbar-popover-wrap">
+            <button type="button" class="topbar-icon-btn" id="topbar-notif-btn" aria-label="Notifications" aria-expanded="false" aria-controls="topbar-notif-menu">
+              <i data-lucide="bell"></i>
+              <span class="topbar-notif-dot" id="topbar-notif-count" hidden>0</span>
+            </button>
+            <div class="topbar-popover" id="topbar-notif-menu" hidden></div>
+          </div>
+          <div class="topbar-popover-wrap">
+            <button type="button" class="topbar-icon-btn" id="topbar-account-btn" aria-label="Account menu" aria-expanded="false" aria-controls="topbar-account-menu">
+              <i data-lucide="user"></i>
+            </button>
+            <div class="topbar-popover" id="topbar-account-menu" hidden>
+              <div class="topbar-popover-header">Administrator</div>
+              <button type="button" class="topbar-popover-item" data-acct-route="settings"><strong>Institution Settings</strong><span class="text-muted">Branding, grading &amp; rules</span></button>
+              <button type="button" class="topbar-popover-item" id="acct-load-demo"><strong>Load Sample Data</strong><span class="text-muted">Populate Quad AI demo records</span></button>
+              <button type="button" class="topbar-popover-item" id="acct-reset-data"><strong>Reset sample Data</strong><span class="text-muted">Clear in-memory records</span></button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -104,7 +146,7 @@
   <script>
     if (window.location.protocol === 'file:') {
       document.getElementById('main-content').innerHTML =
-        '<div class="alert alert-warning">Run a local server (e.g. <code>python -m http.server 4173</code>) and open <code>http://localhost:4173/index.html</code> so ES modules load properly.</div>';
+        '<div class="alert alert-warning">Run a local server and open <code>http://localhost:4173/index.html</code> so ES modules load properly.</div>';
     }
   </script>
   <script type="module" src="js/app.js"></script>
