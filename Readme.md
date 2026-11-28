@@ -2,49 +2,37 @@
 
 **Clarity Through Intelligence.**
 
-LUCENT is a School & College Management ERP designed to simplify and centralize institutional operations through one unified platform.
+LUCENT is an institutional management platform for schools and colleges. It brings the main academic and admin tools into one place, with a simple interface and sample records you can use to look around.
 
-## Overview
+## Run it
 
-LUCENT aims to connect academic, administrative, financial and communication activities in a single system.
+You’ll need Python installed. From this folder, start a local web server:
 
-## Planned Modules
+```bash
+python -m http.server 4173
+```
 
-- Dashboard
-- Student Management
-- Admissions
-- Academic Configuration
-- Academic Years
-- Faculty & Staff Management
-- Attendance
-- Examinations & Marksheets
-- Payroll & Salary
-- Clubs & Societies
-- Mail & Communications
-- Reports & Analytics
-- Institution Settings
+Then open [http://127.0.0.1:4173/index.html](http://127.0.0.1:4173/index.html).
 
-## Tech Stack
+The app uses JavaScript modules, so open it through the local server instead of double-clicking `index.html`.
 
-**Frontend:** HTML, CSS, JavaScript  
-**Backend:** Node.js, Express.js, TypeScript  
-**Database:** PostgreSQL
+## What’s in here
 
-## Project Status
+- Dashboard, with counts and charts based on the current app data
+- Students, admissions, academic years, and academic configuration
+- Academic calendar, attendance, exams, and marksheets
+- Faculty, staff, payroll, clubs, and societies
+- Mail tools, reports, notifications, and institution settings
+- A separate set of public information pages in `public/`
 
-Currently under development. Features are being built in phases, starting with the frontend application.
+Most features are in `js/modules/`. The shared app frame and navigation are in `index.html`, `js/app.js`, and `js/router.js`. Styles live in `css/`.
 
-## Design
+## Sample data
 
-- Clean and professional interface
-- Graphite & Teal colour palette
-- Responsive layouts
-- Simple and consistent user experience
+Use **Load Sample Data** in the top bar to fill the app with fictional records. The app asks before replacing records you’ve already entered. You can reset things by refreshing the page.
 
-## Vision
+## A quick heads-up
 
-To make institutional management more organized, accessible and efficient.
+This is a front-end prototype. Its records live in memory, so changes don’t survive a refresh. Email and payroll actions are demos too; the app doesn’t send real email or move money. There’s no backend or login system yet.
 
----
-
-**LUCENT — Clarity Through Intelligence.**
+The app uses the local copies of Chart.js and Lucide in `assets/vendor/`. There’s no install or build step.
