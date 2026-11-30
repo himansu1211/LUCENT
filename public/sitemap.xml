@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/public/home.html</loc></url>
+  <url><loc>/public/product.html</loc></url>
+  <url><loc>/public/features.html</loc></url>
+  <url><loc>/public/modules.html</loc></url>
+  <url><loc>/public/how-it-works.html</loc></url>
+  <url><loc>/public/use-cases.html</loc></url>
+  <url><loc>/public/about.html</loc></url>
+  <url><loc>/public/contact.html</loc></url>
+  <url><loc>/public/privacy.html</loc></url>
+  <url><loc>/public/terms.html</loc></url>
+  <url><loc>/public/cookies.html</loc></url>
+</urlset>
+
