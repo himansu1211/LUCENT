@@ -453,9 +453,9 @@ export function createDemoDataset() {
       {
         id: 'club_ai',
         code: 'CLB-AI-01',
-        name: 'LUCENT Research & Builders Club',
+        name: 'Coding Club',
         category: 'Technical',
-        description: 'Peer workshops on applied AI systems, product design, and ML engineering.',
+        description: 'Peer workshops on applied AI systems, Coding, product design, and ML engineering.',
         establishedDate: '2025-09-01',
         email: 'club@example.test',
         capacity: 50,
