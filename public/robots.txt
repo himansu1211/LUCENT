@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /index.html
+Allow: /public/home.html
+Allow: /public/product.html
+Allow: /public/features.html
+Allow: /public/modules.html
+Allow: /public/how-it-works.html
+Allow: /public/use-cases.html
+Allow: /public/about.html
+Allow: /public/contact.html
+Allow: /public/privacy.html
+Allow: /public/terms.html
+Allow: /public/cookies.html
+
