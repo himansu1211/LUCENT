@@ -326,7 +326,7 @@ export function createDemoDataset() {
         address: 'Bangalore', status: 'active', leaveRecords: [], documents: []
       },
       {
-        id: 'fac_4', employeeCode: 'FAC-004', fullName: 'Dharmesh Singh', email: 'dharmesh.singh@example.test',
+        id: 'fac_4', employeeCode: 'FAC-004', fullName: 'Dharmesh Kumar', email: 'dharmesh.kumar@example.test',
         phone: '+1 202-555-0126', photoDataUrl: '', departmentId: 'empd_bba', designationId: 'des_prof',
         qualification: 'M.Sc. Statistics', specialization: 'Applied Probability & Statistics', joiningDate: '2025-02-01',
         address: 'Bangalore', status: 'active', leaveRecords: [], documents: []
