@@ -67,6 +67,27 @@
   background-color: #911B12;
 }
 
+.btn-success {
+  background-color: #198754;
+  color: #FFFFFF;
+  border-color: #198754;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #157347;
+  border-color: #146C43;
+}
+
+.btn-warning {
+  background-color: #F5B700;
+  color: #1F241F;
+  border-color: #E0A800;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: #E0A800;
+}
+
 .btn-ghost {
   background-color: transparent;
   color: var(--color-graphite);
@@ -800,10 +821,51 @@ textarea.form-control {
   font-weight: 500;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
+  .form-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
+@media (max-width: 680px) {
   .form-grid,
   .form-grid-3 {
     grid-template-columns: 1fr;
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-filters {
+    width: 100%;
+  }
+
+  .table-search {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
   }
 }
