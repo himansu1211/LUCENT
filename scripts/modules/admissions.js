@@ -357,8 +357,8 @@ export function renderAdmissions(container) {
           render: (r) => {
             let btns = `<button type="button" class="btn btn-secondary btn-xs" data-action="view" data-id="${r.id}">Review</button>`;
             if (r.status === 'pending') {
-              btns += `<button type="button" class="btn btn-primary btn-xs" data-action="approve" data-id="${r.id}">Approve &amp; Enroll</button>`;
-              btns += `<button type="button" class="btn btn-secondary btn-xs" data-action="reject" data-id="${r.id}">Reject</button>`;
+              btns += `<button type="button" class="btn btn-success btn-xs" data-action="approve" data-id="${r.id}">Approve &amp; Enroll</button>`;
+              btns += `<button type="button" class="btn btn-danger btn-xs" data-action="reject" data-id="${r.id}">Reject</button>`;
             }
             btns += `<button type="button" class="btn btn-secondary btn-xs" data-action="edit" data-id="${r.id}">Edit</button>`;
             btns += `<button type="button" class="btn btn-ghost btn-xs" data-action="delete" data-id="${r.id}" aria-label="Delete application"><i data-lucide="trash-2"></i></button>`;
