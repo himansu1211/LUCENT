@@ -62,7 +62,7 @@ export function renderAttendance(container) {
         for (const status of ['present', 'absent', 'late', 'leave']) {
           const activeCls = currentStatus === status ? `is-${status}` : '';
           const label = status.charAt(0).toUpperCase() + status.slice(1);
-          buttonsHtml += `<button type="button" class="att-toggle-btn ${activeCls}" data-att-stu="${st.id}" data-att-val="${status}">${label}</button>`;
+          buttonsHtml += `<button type="button" class="att-toggle-btn ${activeCls}" data-att-stu="${st.id}" data-att-val="${status}" aria-pressed="${currentStatus === status}">${label}</button>`;
         }
 
         const clsName = erpService.getName(cfg.classes, st.classId);
@@ -111,7 +111,7 @@ export function renderAttendance(container) {
         </div>
         <div class="form-group" style="justify-content:flex-end">
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-secondary btn-sm" id="att-all-present">Mark All Present</button>
+            <button type="button" class="btn btn-success btn-sm" id="att-all-present">Mark All Present</button>
             <button type="button" class="btn btn-primary btn-sm" id="att-save-btn">Save Attendance</button>
           </div>
         </div>
@@ -132,6 +132,7 @@ export function renderAttendance(container) {
         row.querySelector(`input[name="att_status_${sid}"]`).value = val;
         row.querySelectorAll('[data-att-stu]').forEach((b) => {
           b.className = 'att-toggle-btn' + (b.dataset.attVal === val ? ` is-${val}` : '');
+          b.setAttribute('aria-pressed', String(b.dataset.attVal === val));
         });
       });
     });
@@ -142,6 +143,7 @@ export function renderAttendance(container) {
         row.querySelector(`input[name="att_status_${sid}"]`).value = 'present';
         row.querySelectorAll('[data-att-stu]').forEach((b) => {
           b.className = 'att-toggle-btn' + (b.dataset.attVal === 'present' ? ' is-present' : '');
+          b.setAttribute('aria-pressed', String(b.dataset.attVal === 'present'));
         });
       });
     });
