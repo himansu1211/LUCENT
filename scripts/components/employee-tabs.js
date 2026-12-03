@@ -37,14 +37,15 @@ export function renderEmployeeAttendanceTab(mount, { employeeType, person, state
       <div class="card">
         <div class="card-header"><h3 class="card-title">Attendance Log (${attList.length})</h3></div>
         <div class="card-body">
-          <form id="emp-att-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <form id="emp-att-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
             <input type="date" name="date" class="form-control" style="width:auto" value="${todayISO()}" required aria-label="Attendance date">
-            <select name="status" class="form-control" style="width:auto" aria-label="Attendance status">
-              <option value="present">Present</option>
-              <option value="late">Late</option>
-              <option value="leave">Leave</option>
-              <option value="absent">Absent</option>
-            </select>
+            <div class="att-toggle-group" role="group" aria-label="Attendance status">
+              <button type="button" class="att-toggle-btn is-present" data-emp-att="present" data-att-val="present">Present</button>
+              <button type="button" class="att-toggle-btn" data-emp-att="absent" data-att-val="absent">Absent</button>
+              <button type="button" class="att-toggle-btn" data-emp-att="late" data-att-val="late">Late</button>
+              <button type="button" class="att-toggle-btn" data-emp-att="leave" data-att-val="leave">Leave</button>
+            </div>
+            <input type="hidden" name="status" value="present">
             <input type="text" name="notes" class="form-control" style="flex:1;min-width:120px" placeholder="Note (optional)" aria-label="Notes">
             <button type="submit" class="btn btn-primary btn-sm">Mark</button>
           </form>
@@ -81,6 +82,17 @@ export function renderEmployeeAttendanceTab(mount, { employeeType, person, state
       </div>
     </div>
   `;
+
+  const attBtns = mount.querySelectorAll('[data-emp-att]');
+  attBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.empAtt;
+      mount.querySelector('#emp-att-form input[name="status"]').value = val;
+      attBtns.forEach((b) => {
+        b.className = 'att-toggle-btn' + (b.dataset.empAtt === val ? ` is-${val}` : '');
+      });
+    });
+  });
 
   mount.querySelector('#emp-att-form').addEventListener('submit', (e) => {
     e.preventDefault();
