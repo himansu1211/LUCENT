@@ -75,31 +75,81 @@ function updateTopbar(state, routeKey = currentRouteKey) {
 }
 
 function setupMenu() {
+  const app = document.getElementById('app-shell');
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
   const openBtn = document.getElementById('mobile-menu-btn');
   const closeBtn = document.getElementById('sidebar-close-btn');
+  const isMobile = () => window.innerWidth <= 960;
 
-  function setMenuOpen(open) {
+  // sync mobile drawer state
+  function setOpen(open) {
     if (!sidebar || !backdrop) return;
     sidebar.classList.toggle('is-open', open);
     backdrop.classList.toggle('is-open', open);
     backdrop.setAttribute('aria-hidden', String(!open));
     document.body.classList.toggle('sidebar-open', open);
     openBtn?.setAttribute('aria-expanded', String(open));
+    openBtn?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    if (open) closeBtn?.focus();
+    else if (isMobile()) openBtn?.focus();
   }
 
-  openBtn?.addEventListener('click', () => setMenuOpen(true));
-  closeBtn?.addEventListener('click', () => setMenuOpen(false));
-  backdrop?.addEventListener('click', () => setMenuOpen(false));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sidebar?.classList.contains('is-open')) setMenuOpen(false);
-  });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 960) setMenuOpen(false);
+  // open or collapse sidebar by screen size
+  function toggleSidebar(open) {
+    if (isMobile()) {
+      setOpen(open);
+      return;
+    }
+    if (!app) return;
+    app.classList.toggle('sidebar-collapsed', !open);
+    openBtn?.setAttribute('aria-expanded', String(open));
+    openBtn?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+
+  if (!isMobile() && openBtn) {
+    const isOpen = !app?.classList.contains('sidebar-collapsed');
+    openBtn.setAttribute('aria-expanded', String(isOpen));
+    openBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  }
+
+  openBtn?.addEventListener('click', () => {
+    if (isMobile()) {
+      setOpen(!sidebar?.classList.contains('is-open'));
+    } else {
+      toggleSidebar(Boolean(app?.classList.contains('sidebar-collapsed')));
+    }
   });
 
-  return () => setMenuOpen(false);
+  closeBtn?.addEventListener('click', () => toggleSidebar(false));
+  backdrop?.addEventListener('click', () => setOpen(false));
+  sidebar?.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (isMobile()) setOpen(false);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar?.classList.contains('is-open')) setOpen(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isMobile()) {
+      setOpen(false);
+      const isOpen = !app?.classList.contains('sidebar-collapsed');
+      openBtn?.setAttribute('aria-expanded', String(isOpen));
+      openBtn?.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    } else {
+      const isOpen = Boolean(sidebar?.classList.contains('is-open'));
+      openBtn?.setAttribute('aria-expanded', String(isOpen));
+      openBtn?.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    }
+  });
+
+  // close drawer on mobile route change
+  return () => {
+    if (isMobile()) setOpen(false);
+  };
 }
 
 function setupSearch(router) {
