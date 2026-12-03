@@ -326,7 +326,7 @@ export function createDemoDataset() {
         address: 'Bangalore', status: 'active', leaveRecords: [], documents: []
       },
       {
-        id: 'fac_4', employeeCode: 'FAC-004', fullName: 'Dharmesh Kumar', email: 'dharmesh.kumar@example.test',
+        id: 'fac_4', employeeCode: 'FAC-004', fullName: 'Dharmesh Singh', email: 'dharmesh.singh@example.test',
         phone: '+1 202-555-0126', photoDataUrl: '', departmentId: 'empd_bba', designationId: 'des_prof',
         qualification: 'M.Sc. Statistics', specialization: 'Applied Probability & Statistics', joiningDate: '2025-02-01',
         address: 'Bangalore', status: 'active', leaveRecords: [], documents: []
@@ -453,9 +453,9 @@ export function createDemoDataset() {
       {
         id: 'club_ai',
         code: 'CLB-AI-01',
-        name: 'Coding Club',
+        name: 'LUCENT Research & Builders Club',
         category: 'Technical',
-        description: 'Peer workshops on applied AI systems, Coding, product design, and ML engineering.',
+        description: 'Peer workshops on applied AI systems, product design, and ML engineering.',
         establishedDate: '2025-09-01',
         email: 'club@example.test',
         capacity: 50,
