@@ -2,7 +2,7 @@
 
 **Clarity Through Intelligence.**
 
-LUCENT is an institutional management platform for schools and colleges. It brings the main academic and admin tools into one place, with a simple interface and sample records you can use to look around.
+LUCENT is a small school and college management app. It brings the main academic and admin tools into one place, with a simple interface and sample records you can use to look around.
 
 ## Run it
 
@@ -25,7 +25,7 @@ The app uses JavaScript modules, so open it through the local server instead of 
 - Mail tools, reports, notifications, and institution settings
 - A separate set of public information pages in `public/`
 
-Most features are in `js/modules/`. The shared app frame and navigation are in `index.html`, `js/app.js`, and `js/router.js`. Styles live in `css/`.
+Most features are in `scripts/modules/`. The shared app frame and navigation are in `index.html`, `scripts/app.js`, and `scripts/router.js`. Styles live in `styles/`.
 
 ## Sample data
 
@@ -35,4 +35,4 @@ Use **Load Sample Data** in the top bar to fill the app with fictional records. 
 
 This is a front-end prototype. Its records live in memory, so changes don’t survive a refresh. Email and payroll actions are demos too; the app doesn’t send real email or move money. There’s no backend or login system yet.
 
-The app uses the local copies of Chart.js and Lucide in `assets/vendor/`. There’s no install or build step.
+The app uses the local copies of Chart.js and Lucide in `static/vendor/`. There’s no install or build step.
